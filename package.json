@@ -1,6 +1,6 @@
 {
   "name": "globalcostcalc-mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency MIT MCP server for 2026-2027 import duty, landed cost, US/EU/UK/JP freelance tax, S-Corp vs LLC, and marketplace seller fees.",
   "type": "module",
   "main": "./index.js",
@@ -31,6 +31,8 @@
     "model-context-protocol",
     "ai-agents",
     "claude",
+    "cursor",
+    "windsurf",
     "customs",
     "tariff",
     "landed-cost",
@@ -43,6 +45,9 @@
   ],
   "files": [
     "index.js",
+    "server.json",
+    "smithery.yaml",
+    "glama.json",
     "examples/",
     "LICENSE",
     "README.md"

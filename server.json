@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.evanspirk-art/globalcostcalc-mcp-server",
+  "description": "Zero-dependency MIT MCP server for 2026-2027 import duty, landed cost, US/EU/UK/JP freelance tax, S-Corp vs LLC, and marketplace seller fees.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/evanspirk-art/globalcostcalc-mcp-server",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "websiteUrl": "https://globalcostcalc.com/",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "github:evanspirk-art/globalcostcalc-mcp-server",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

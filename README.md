@@ -17,27 +17,38 @@ Every formula mirrors the live engines at [globalcostcalc.com](https://globalcos
 
 ---
 
-## Quickstart
+## Install in Any AI Client
 
 Requires **Node.js 18+**.
 
-### Run directly via `npx`
+### Quick Run via `npx`
 
 ```bash
 npx -y github:evanspirk-art/globalcostcalc-mcp-server
 ```
 
-### Or clone and run locally
+### Claude Desktop / Cursor / Windsurf / VS Code
+
+Copy into `claude_desktop_config.json`, `.cursor/mcp.json`, `~/.codeium/windsurf/mcp_config.json`, or `.vscode/mcp.json` (see also [`examples/mcp-config.json`](examples/mcp-config.json)):
+
+```json
+{
+  "mcpServers": {
+    "globalcostcalc": {
+      "command": "npx",
+      "args": ["-y", "github:evanspirk-art/globalcostcalc-mcp-server"]
+    }
+  }
+}
+```
+
+### Local Clone Config
 
 ```bash
 git clone https://github.com/evanspirk-art/globalcostcalc-mcp-server.git
 cd globalcostcalc-mcp-server
 node index.js
 ```
-
-### Claude Desktop / Cursor / VS Code MCP Config
-
-Copy from [`examples/mcp-config.json`](examples/mcp-config.json):
 
 ```json
 {
@@ -50,18 +61,21 @@ Copy from [`examples/mcp-config.json`](examples/mcp-config.json):
 }
 ```
 
-Or zero-clone via `npx`:
+### ChatGPT Custom GPT / Gemini Gems (No-Install Feed)
 
-```json
-{
-  "mcpServers": {
-    "globalcostcalc": {
-      "command": "npx",
-      "args": ["-y", "github:evanspirk-art/globalcostcalc-mcp-server"]
-    }
-  }
-}
-```
+Point any Custom GPT Knowledge source or Action directly to the CORS-open 2027 statutory JSON feed:
+
+- **Rates JSON:** `https://globalcostcalc.com/data/2027-rates.json`
+- **Full Technical Reference:** `https://globalcostcalc.com/llms-full.txt`
+- **RSS 2.0 Rate Changelog:** `https://globalcostcalc.com/feed.xml`
+
+### Registry Metadata
+
+This repository ships ready-to-index manifests for:
+
+- **Official MCP Registry:** [`server.json`](server.json) (`io.github.evanspirk-art/globalcostcalc-mcp-server`)
+- **Smithery:** [`smithery.yaml`](smithery.yaml)
+- **Glama:** [`glama.json`](glama.json)
 
 The server supports both **newline-delimited JSON-RPC 2.0** (standard MCP stdio transport) and **`Content-Length`-framed JSON-RPC 2.0** messages (`protocolVersion: "2024-11-05"`).
 
@@ -78,117 +92,13 @@ The server supports both **newline-delimited JSON-RPC 2.0** (standard MCP stdio 
 
 ---
 
-## Example Tool Calls
-
-### 1. `calculate_landed_cost_2027`
-
-Input:
-
-```json
-{
-  "destination": "US",
-  "origin": "CN",
-  "shipmentType": "commercial",
-  "shippingMode": "ocean",
-  "unitCost": 35,
-  "quantity": 100,
-  "shipping": 400,
-  "insurance": 50,
-  "baseDutyRate": 5,
-  "extraTariffRate": 25,
-  "brokerFee": 18,
-  "sellingPrice": 79
-}
-```
-
-Output (abbreviated):
-
-```json
-{
-  "destination": "US",
-  "currency": "USD",
-  "basis": "FOB",
-  "entryType": "us_formal",
-  "goodsTotal": 3500,
-  "freightAndIns": 450,
-  "customsBase": 3500,
-  "dutyTotal": 1050,
-  "mpfFee": 34.58,
-  "hmfFee": 4.38,
-  "govProcessingFee": 38.96,
-  "brokerFee": 18,
-  "totalLandedCost": 5056.96,
-  "landedCostPerUnit": 50.57,
-  "profitPerUnit": 28.43,
-  "netMarginPct": 36,
-  "source_url": "https://globalcostcalc.com/",
-  "bulk_api_url": "https://apify.com/retrobriggs/ecommerce-landed-cost-tariff-margin-calculator"
-}
-```
-
-### 2. `compare_scorp_vs_llc_2027`
-
-Input:
-
-```json
-{
-  "taxYear": "2027",
-  "filingStatus": "single",
-  "netBusinessProfit": 150000,
-  "reasonableW2Salary": 67500,
-  "scorpAnnualOverhead": 2500,
-  "stateTaxPct": 5,
-  "applyQbi": true
-}
-```
-
-Key output fields:
-
-- `llc.seTax` vs. `scorp.totalPayrollTax`
-- `llc.qbiDeduction` vs. `scorp.qbiDeduction` (S-Corp applies QBI strictly to K-1 profit, never W-2 wages)
-- `scorp.qbiW2WageLimit50Pct` & `scorp.qbiStatus` (high-income IRS Section 199A wage-limit test)
-- `comparison.annualScorpSavings`, `comparison.recommendedEntity`, `comparison.estimatedBreakEvenNetProfit`
-
-### 3. `calculate_freelance_tax_2027`
-
-Input:
-
-```json
-{
-  "country": "US",
-  "taxYear": "2027",
-  "grossAnnual": 120000,
-  "expensesAnnual": 15000,
-  "usFiling": "single",
-  "specialRelief": true,
-  "extraTaxPct": 5,
-  "monthlyHealth": 450
-}
-```
-
-### 4. `compare_marketplace_fees_2027`
-
-Input:
-
-```json
-{
-  "market": "US",
-  "sellingPrice": 59,
-  "landedCost": 16,
-  "monthlyUnits": 200,
-  "shopifyPlanMonthly": 39
-}
-```
-
----
-
 ## Ecosystem & Related Resources
 
 - **Interactive Web Calculators:** [globalcostcalc.com](https://globalcostcalc.com/) | [S-Corp vs. LLC](https://globalcostcalc.com/scorp-vs-llc/) | [Freelance Tax](https://globalcostcalc.com/freelance-tax/) | [Marketplace Fees](https://globalcostcalc.com/marketplace-fees/)
+- **Free Embeddable Widgets (WP Plugin & Shopify):** [globalcostcalc.com/embed/](https://globalcostcalc.com/embed/)
 - **Free CSV/Excel 2027 Templates:** [globalcostcalc.com/templates/](https://globalcostcalc.com/templates/)
 - **HS Duty Cheat-Sheet & VS Hub:** [globalcostcalc.com/compare/](https://globalcostcalc.com/compare/)
 - **CORS-Open 2027 Rates JSON:** [globalcostcalc.com/data/2027-rates.json](https://globalcostcalc.com/data/2027-rates.json)
-- **Free Embeddable Calculator Widgets:** [globalcostcalc.com/embed/](https://globalcostcalc.com/embed/)
 - **Open-Source MIT JSON Dataset Repo:** [evanspirk-art/global-landed-cost-2027](https://github.com/evanspirk-art/global-landed-cost-2027)
 - **Bulk 100–5,000 SKU Landed-Cost API / MCP (Apify Actor #1):** [ecommerce-landed-cost-tariff-margin-calculator](https://apify.com/retrobriggs/ecommerce-landed-cost-tariff-margin-calculator)
 - **UCP / ACP Agentic Commerce Feed Compiler & Audit (Apify Actor #2):** [agentic-commerce-ucp-acp-feed-compiler](https://apify.com/retrobriggs/agentic-commerce-ucp-acp-feed-compiler)
