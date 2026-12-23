@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "globalcostcalc": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/globalcostcalc-mcp-server/index.js"]
+    },
+    "globalcostcalc-npx": {
+      "command": "npx",
+      "args": ["-y", "github:evanspirk-art/globalcostcalc-mcp-server"]
+    }
+  }
+}

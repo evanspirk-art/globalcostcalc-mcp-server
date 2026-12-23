@@ -1,0 +1,50 @@
+{
+  "name": "globalcostcalc-mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency MIT MCP server for 2026-2027 import duty, landed cost, US/EU/UK/JP freelance tax, S-Corp vs LLC, and marketplace seller fees.",
+  "type": "module",
+  "main": "./index.js",
+  "bin": {
+    "globalcostcalc-mcp": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "author": "GlobalCostCalc",
+  "homepage": "https://globalcostcalc.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/evanspirk-art/globalcostcalc-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/evanspirk-art/globalcostcalc-mcp-server/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agents",
+    "claude",
+    "customs",
+    "tariff",
+    "landed-cost",
+    "tax-calculator",
+    "scorp",
+    "ecommerce",
+    "amazon-fba",
+    "2027",
+    "apify"
+  ],
+  "files": [
+    "index.js",
+    "examples/",
+    "LICENSE",
+    "README.md"
+  ]
+}
