@@ -110,3 +110,28 @@ Calculations are deterministic estimates built from published FY2027/2026 custom
 ## License
 
 [MIT](LICENSE) © 2026 GlobalCostCalc
+
+## Free Public Zero-Auth REST API, Google Sheets & ChatGPT Actions
+
+Call these exact deterministic 2026-2027 engines straight from HTTP, Google Sheets, Zapier/Make/n8n, or ChatGPT Custom GPT Actions (zero API key, open CORS `*`):
+
+- **Interactive Playground & Docs:** https://globalcostcalc.com/api-docs/
+- **OpenAPI 3.1 Spec (ChatGPT Actions):** https://globalcostcalc.com/openapi.json
+- **Live JSON / CSV / Scalar Endpoint:** `https://globalcostcalc.com/api/v1/calculate`
+
+### Copy-Paste Google Sheets Formulas (`=IMPORTDATA`)
+
+```excel
+=IMPORTDATA("https://globalcostcalc.com/api/v1/calculate?tool=duty&dest=US&origin=CN&unitCost=45&qty=10&shipping=120&baseDuty=5&extraTariff=25&format=value&field=totalLandedCost")
+=IMPORTDATA("https://globalcostcalc.com/api/v1/calculate?tool=freelance&country=US&taxYear=2027&gross=150000&expenses=15000&usState=CA&format=value&field=netTakeHomeAnnual")
+=IMPORTDATA("https://globalcostcalc.com/api/v1/calculate?tool=scorp&taxYear=2027&profit=150000&w2Salary=65000&state=TX&format=value&field=netSavings")
+=IMPORTDATA("https://globalcostcalc.com/api/v1/calculate?tool=marketplace&preset=US_MKT&price=49&landedCost=13&format=value&field=byId.amazon.netProfit")
+```
+
+### Quick `curl` Example
+
+```bash
+curl -s "https://globalcostcalc.com/api/v1/calculate?tool=duty&dest=US&origin=CN&unitCost=45&qty=10&shipping=120&baseDuty=5&extraTariff=25"
+```
+
+Pass `format=csv` for a flat 2-row CSV table or `format=value&field=<key>` for a single spreadsheet cell.
