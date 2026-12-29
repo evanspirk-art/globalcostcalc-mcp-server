@@ -17,7 +17,19 @@ Every formula mirrors the live engines at [globalcostcalc.com](https://globalcos
 
 ---
 
-## Install in Any AI Client
+## Connect Instantly — Zero-Install Remote HTTP MCP (Recommended)
+
+No Node.js install or API key needed. Point any Streamable HTTP MCP client directly at our live edge endpoint:
+
+- **Endpoint:** `https://globalcostcalc.com/api/mcp` (MCP `2025-03-26`, zero auth, CORS open)
+- **Server Card:** `https://globalcostcalc.com/.well-known/mcp/server-card.json`
+
+`ash
+claude mcp add --transport http globalcostcalc https://globalcostcalc.com/api/mcp
+`
+
+---
+## Install Locally via stdio (Offline Fallback)
 
 Requires **Node.js 18+**.
 
