@@ -3,7 +3,7 @@
   "name": "io.github.evanspirk-art/globalcostcalc-mcp-server",
   "title": "GlobalCostCalc MCP Server",
   "description": "Deterministic 2026-2027 import duty, freelance tax, S-Corp vs LLC, and marketplace fee tools.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "websiteUrl": "https://globalcostcalc.com/api-docs/",
   "icons": [
     {
