@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.globalcostcalc/global-cost-calc-mcp-server",
+  "title": "GlobalCostCalc MCP Server",
+  "description": "Deterministic 2026-2027 import duty, freelance tax, S-Corp vs LLC, and marketplace fee tools.",
+  "version": "1.1.1",
+  "websiteUrl": "https://globalcostcalc.com/api-docs/",
+  "icons": [
+    {
+      "src": "https://globalcostcalc.com/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/evanspirk-art/globalcostcalc-mcp-server",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://globalcostcalc.com/api/mcp"
+    }
+  ]
+}
