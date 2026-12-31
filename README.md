@@ -5,6 +5,7 @@
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
 [![MCP 2024-11-05](https://img.shields.io/badge/MCP-2024--11--05-purple.svg)](https://modelcontextprotocol.io/)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-success.svg)](package.json)
+[![Glama Score](https://glama.ai/mcp/servers/evanspirk-art/globalcostcalc-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/evanspirk-art/globalcostcalc-mcp-server)
 
 Zero-dependency MIT-licensed **Model Context Protocol (MCP)** stdio server delivering deterministic **2026 & 2027** calculations for:
 
@@ -24,11 +25,25 @@ No Node.js install or API key needed. Point any Streamable HTTP MCP client direc
 - **Endpoint:** `https://globalcostcalc.com/api/mcp` (MCP `2025-03-26`, zero auth, CORS open)
 - **Server Card:** `https://globalcostcalc.com/.well-known/mcp/server-card.json`
 
-`ash
+```bash
 claude mcp add --transport http globalcostcalc https://globalcostcalc.com/api/mcp
-`
+```
 
 ---
+
+## Try Online on Glama & MCP Inspector
+
+<a href="https://glama.ai/mcp/servers/evanspirk-art/globalcostcalc-mcp-server">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/evanspirk-art/globalcostcalc-mcp-server/badge" alt="GlobalCostCalc MCP Server" />
+</a>
+
+Visit the [GlobalCostCalc MCP Server listing on Glama](https://glama.ai/mcp/servers/evanspirk-art/globalcostcalc-mcp-server) or the hosted [Glama Remote Connector](https://glama.ai/mcp/connectors/com.globalcostcalc/global-cost-calc-mcp-server) before installing to:
+
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+---
+
 ## Install Locally via stdio (Offline Fallback)
 
 Requires **Node.js 18+**.
